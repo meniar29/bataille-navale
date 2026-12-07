@@ -3,6 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "interface.h"
+#include "grille.h"
 
 #if defined(_WIN32) || defined(SANS_COULEUR)
 #define ROUGE ""
@@ -155,4 +156,79 @@ void attendre_entree(void) {
     printf("Appuyez sur Entree pour continuer...");
     fflush(stdout);
     lire_ligne(buf, sizeof buf);
+}
+
+static void afficher_ma_grille(const Joueur *j) {
+    printf("\n  VOTRE FLOTTE\n");
+    entete_colonnes(); printf("\n");
+    for (int l = 0; l < TAILLE; l++) {
+        printf("%c ", 'A' + l);
+        for (int c = 0; c < TAILLE; c++)
+            cellule(j->grille[l][c] == 'B' ? 'B' : '~');
+        printf("\n");
+    }
+}
+
+static int saisir_orientation(void) {
+    char buf[64];
+    while (1) {
+        printf("Orientation (H = horizontal, V = vertical) : ");
+        fflush(stdout);
+        if (!lire_ligne(buf, sizeof buf)) return -1;
+        char *s = buf;
+        while (isspace((unsigned char)*s)) s++;
+        char o = (char)toupper((unsigned char)*s);
+        if (o == 'H') return 1;
+        if (o == 'V') return 0;
+        printf("  -> Tapez H ou V.\n");
+    }
+}
+
+void saisir_placement(Joueur *j) {
+    effacer_ecran();
+    printf("=== Placement des bateaux ===\n");
+    printf("1. Placement aleatoire\n2. Placement manuel\n");
+    int mode = saisir_choix(1, 2);
+    if (mode != 2) {                      
+        placer_flotte_aleatoire(j);
+        afficher_ma_grille(j);
+        attendre_entree();
+        return;
+    }
+
+    for (int i = 0; i < NB_BATEAUX; i++) {
+        int place = 0;
+        while (!place) {
+            effacer_ecran();
+            afficher_ma_grille(j);
+            printf("\nPlacez : %s (%d cases)\n", j->flotte[i].nom, j->flotte[i].taille);
+            printf("Case de depart (ex: B5) : ");
+            int l, c;
+            int s = saisir_coordonnees(&l, &c);
+            if (s == SAISIE_ERREUR) { placer_flotte_aleatoire(j); return; }
+            if (s != SAISIE_OK) {
+                printf("  -> Entrez une case, pas une commande.\n");
+                attendre_entree();
+                continue;
+            }
+            int h = saisir_orientation();
+            if (h < 0) { placer_flotte_aleatoire(j); return; }
+            if (placer_bateau(j, i, l, c, h)) place = 1;
+            else {
+                printf("  -> Placement impossible (hors grille ou chevauchement).\n");
+                attendre_entree();
+            }
+        }
+    }
+    effacer_ecran();
+    afficher_ma_grille(j);
+    printf("\nFlotte placee.\n");
+    attendre_entree();
+}
+
+void ecran_passage_joueur(void) {
+    effacer_ecran();
+    printf("\n\n  Passez l'ordinateur au joueur suivant.\n");
+    printf("  (l'ecran est efface pour cacher la grille)\n\n");
+    attendre_entree();
 }
