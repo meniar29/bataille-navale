@@ -47,7 +47,7 @@ void tour_ordinateur(Partie *p) {
 
     int r = tirer(p, att, l, c);  
 
-    printf("L'ordinateur tire en %c%d : ", 'A' + c, l + 1);
+    printf("L'ordinateur tire en %c%d : ", 'A' + l, c + 1);
     if (r == 0) printf("Manque\n");
     else if (r == 1) printf("Touche !\n");
     else if (r == 2) printf("Coule !\n");
