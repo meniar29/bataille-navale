@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "structures.h"
 #include "historique.h"
 void histo_init(historique*h){
 h->tete=Null;
