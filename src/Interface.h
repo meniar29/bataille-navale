@@ -1,10 +1,14 @@
-#ifndef SAUVEGARDE_H
-#define SAUVEGARDE_H
-
 #include "structures.h"
+#define SAISIE_OK        1  
+#define SAISIE_ANNULER   2   
+#define SAISIE_SAUVER    3  
+#define SAISIE_QUITTER   4  
+#define SAISIE_ERREUR   -1 
 
-int sauvegarder_partie(const Partie *p, const char *fichier);
-
-int charger_partie(Partie *p, const char *fichier);
+void effacer_ecran(void);
+void afficher_grilles(const Partie *p, int joueur);
+int  saisir_coordonnees(int *l, int *c);
+int  saisir_choix(int min, int max);  
+void attendre_entree(void);
 
 #endif
