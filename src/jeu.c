@@ -46,7 +46,7 @@ static void attendre_entree(void) {
     fgets(tmp, sizeof(tmp), stdin);
 }
 
-/* Lit l'action choisie : 'T', 'U', 'S' ou 'Q' */
+
 static char lire_action(void) {
     char ligne[64];
     while (1) {
