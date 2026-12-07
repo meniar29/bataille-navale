@@ -1,21 +1,21 @@
+
 #ifndef TIRS_H
 #define TIRS_H
 
 #include "structures.h"
 
-/* Rechercher un bateau sur une case */
+/* Module 3 : Gestion des tirs */
+int tirer(Partie *p, int attaquant, int l, int c);
 int trouver_bateau(Joueur *j, int l, int c);
 
-/* Vérifier si une case a déjà été visée */
-int case_deja_visee(const Joueur *defenseur, int l, int c);
-
-/* Effectuer une attaque */
-int tirer(Partie *p, int attaquant, int l, int c);
-
-/* Compter les bateaux qui ne sont pas encore coulés */
+/* Module 5 : Suivi de l'etat */
 int bateaux_restants(const Joueur *j);
-
-/* Vérifier si tous les bateaux sont coulés */
 int partie_gagnee(const Joueur *j);
+int case_deja_visee(const Joueur *j, int l, int c);
+
+/* Statistiques */
+int nombre_tirs(const Joueur *j);
+int nombre_touches(const Joueur *j);
+float precision(const Joueur *j);
 
 #endif
