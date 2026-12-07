@@ -3,7 +3,7 @@
 #include "grille.h"
 #include "structures.h"
 
-void initialiser_joueurs(joueur *j){
+void initialiser_joueur(joueur *j){
 int i,k;
 for(i=0;i<TAILLE;i++){
 for(k=0;k<TAILLE;k++){
@@ -32,40 +32,39 @@ j->flotte[i].coule=-1;
 }
 
 
-/* Vérifier si une position est valide */
 int placement_valide(const Joueur *j, int ligne, int colonne,
                     int taille, int horizontal)
 {
-    int i;
+int i;
 
-    if (taille <= 0 || ligne < 0 || ligne >= TAILLE ||
-        colonne < 0 || colonne >= TAILLE)
-        return 0;
+if (taille <= 0 || ligne < 0 || ligne >= TAILLE ||
+colonne < 0 || colonne >= TAILLE)
+return 0;
 
-    if (horizontal == 1)
-    {
-        if (colonne + taille > TAILLE)
-            return 0;
+if (horizontal == 1)
+{
+if (colonne + taille > TAILLE)
+return 0;
 
-        for (i = 0; i < taille; i++)
-        {
-            if (j->grille[ligne][colonne + i] != '~')
-                return 0;
-        }
-    }
-    else
-    {
-        if (ligne + taille > TAILLE)
-            return 0;
+for (i = 0; i < taille; i++)
+{
+if (j->grille[ligne][colonne + i] != '~')
+return 0;
+}
+}
+else
+{
+if (ligne + taille > TAILLE)
+return 0;
 
-        for (i = 0; i < taille; i++)
-        {
-            if (j->grille[ligne + i][colonne] != '~')
-                return 0;
-        }
-    }
+for (i = 0; i < taille; i++)
+{
+if (j->grille[ligne + i][colonne] != '~')
+return 0;
+}
+}
 
-    return 1;
+return 1;
 }
 void placer_bateau(joueur *j,int idx,int l,int c,int horiz){
 int i;
@@ -76,8 +75,8 @@ j->flotte[idx].horizontal=horiz;
 j->flotte[idx].touches=0;
 j->flotte[idx].coule=0;
 for(i=0;i<j->flotte[idx].taille;i++){
-if(horiz) j->grille[l][c+i]=B;
-if(!horiz) j->grille[l+i][c]=B;
+if(horiz) j->grille[l][c+i]='B';
+if(!horiz) j->grille[l+i][c]='B';
 }
 printf("le bateaux est ajouter avec succées");
 }
