@@ -80,7 +80,7 @@ void jouer_partie(Partie *p) {
             if (s == SAISIE_ANNULER) {
                 annuler(p);
                 attendre_entree();
-                passage = 1;   /* le tour peut avoir change */
+                passage = 1;   
                 continue;
             }
 
