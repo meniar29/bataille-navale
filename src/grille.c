@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "grille.h"
+#include "structures.h"
 
 void initialiser_joueurs(joueur *j){
 int i,k;
