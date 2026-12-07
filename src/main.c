@@ -12,7 +12,7 @@ static int lire_choix(void) {
     char ligne[64];
     int choix;
     printf("Votre choix : ");
-    if (fgets(ligne, sizeof(ligne), stdin) == NULL) return 4;   /* fin de saisie : quitter */
+    if (fgets(ligne, sizeof(ligne), stdin) == NULL) return 4;  
     if (sscanf(ligne, "%d", &choix) != 1) return 0;
     return choix;
 }
@@ -50,7 +50,7 @@ static void reprendre_partie(void) {
     partie_liberer(&p);
 }
 int main(void) {
-    srand((unsigned int)time(NULL));   /* une seule fois, pour l'IA */
+    srand((unsigned int)time(NULL));   
 
     int choix;
     do {
