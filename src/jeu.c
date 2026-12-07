@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <string.h>
-#include <ctype.h>
 #include "jeu.h"
 #include "file.h"
 #include "ordinateur.h"
@@ -40,24 +38,6 @@ void partie_liberer(Partie *p) {
     vider_file(&p->cibles_ia);
 }
 
-static void attendre_entree(void) {
-    char tmp[64];
-    printf("Appuyez sur Entree...");
-    fgets(tmp, sizeof(tmp), stdin);
-}
-
-
-static char lire_action(void) {
-    char ligne[64];
-    while (1) {
-        printf("Action : (T)irer, (U)annuler, (S)auvegarder, (Q)uitter : ");
-        if (fgets(ligne, sizeof(ligne), stdin) == NULL) return 'Q';
-        char a = toupper((unsigned char)ligne[0]);
-        if (a == 'T' || a == 'U' || a == 'S' || a == 'Q') return a;
-        printf("Choix invalide.\n");
-    }
-}
-
 static void annuler(Partie *p) {
     int nb = (p->mode == 1) ? 2 : 1;   
     if (p->annulations.taille < nb) {
@@ -69,39 +49,45 @@ static void annuler(Partie *p) {
 }
 
 void jouer_partie(Partie *p) {
+    int passage = 1;  
+
     while (1) {
         int att = p->tour;
         int def = 1 - att;
 
         if (p->joueurs[att].est_ordinateur) {
             tour_ordinateur(p);
+            attendre_entree();
         } else {
-            if (p->mode == 2) ecran_passage_joueur();
+            if (p->mode == 2 && passage) ecran_passage_joueur();
+            passage = 0;
             effacer_ecran();
             afficher_grilles(p, att);
 
-            char action = lire_action();
-            if (action == 'Q') return;
-            if (action == 'S') {
+            int l = 0, c = 0;
+            int s = saisir_coordonnees(&l, &c);
+
+            if (s == SAISIE_ERREUR || s == SAISIE_QUITTER) return;
+
+            if (s == SAISIE_SAUVER) {
                 if (sauvegarder_partie(p, FICHIER_SAUVEGARDE))
-                    printf("Partie sauvegardee.\n");
+                    printf("Partie sauvegardee dans %s.\n", FICHIER_SAUVEGARDE);
                 else
                     printf("Erreur de sauvegarde.\n");
                 attendre_entree();
                 continue;
             }
-            if (action == 'U') {
+            if (s == SAISIE_ANNULER) {
                 annuler(p);
                 attendre_entree();
+                passage = 1;   /* le tour peut avoir change */
                 continue;
             }
 
             
-            int l, c;
-            if (!saisir_coordonnees(&l, &c)) continue;
             int r = tirer(p, att, l, c);
             if (r == -1) {
-                printf("Case invalide ou deja visee.\n");
+                printf("Case deja visee ou invalide.\n");
                 attendre_entree();
                 continue;
             }
@@ -116,13 +102,17 @@ void jouer_partie(Partie *p) {
             effacer_ecran();
             afficher_grilles(p, 0);
             if (p->mode == 1)
-                printf(att == 0 ? "Bravo, vous avez gagne !\n"
-                                : "L'ordinateur a gagne.\n");
+                printf(att == 0 ? "\nBravo, vous avez gagne !\n"
+                                : "\nL'ordinateur a gagne.\n");
             else
-                printf("Le joueur %d a gagne !\n", att + 1);
+                printf("\nLe joueur %d a gagne !\n", att + 1);
             attendre_entree();
             return;
         }
-        p->tour = def;   
+        p->tour = def;
+        passage = 1;
     }
 }
+
+
+
