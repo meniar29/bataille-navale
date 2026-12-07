@@ -1,31 +1,26 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "pile.h"
 
-/* 1. Initialiser la pile */
+/* Initialiser la pile */
 void pile_init(Pile *p)
 {
-    if (p == NULL)
-        return;
-
     p->sommet = NULL;
     p->taille = 0;
 }
 
-/* 2. Ajouter un coup au sommet de la pile */
-int empiler(Pile *p, Coup coup)
+/* Ajouter un coup au sommet de la pile */
+int empiler(Pile *p, Coup c)
 {
-    NoeudPile *nouveau;
-
-    if (p == NULL)
-        return 0;
-
-    nouveau = malloc(sizeof(NoeudPile));
+    NoeudPile *nouveau = malloc(sizeof(NoeudPile));
 
     if (nouveau == NULL)
+    {
         return 0;
+    }
 
-    nouveau->coup = coup;
+    nouveau->coup = c;
     nouveau->suivant = p->sommet;
 
     p->sommet = nouveau;
@@ -34,48 +29,39 @@ int empiler(Pile *p, Coup coup)
     return 1;
 }
 
-/* 3. Retirer le dernier coup ajoute */
-int depiler(Pile *p, Coup *coup)
+/* Retirer le dernier coup */
+int depiler(Pile *p, Coup *c)
 {
-    NoeudPile *temporaire;
-
-    if (p == NULL || coup == NULL || pile_vide(p))
+    if (pile_vide(p))
+    {
         return 0;
+    }
 
-    temporaire = p->sommet;
+    NoeudPile *temp = p->sommet;
 
-    *coup = temporaire->coup;
+    *c = temp->coup;
 
-    p->sommet = temporaire->suivant;
-
-    free(temporaire);
-
+    p->sommet = temp->suivant;
     p->taille--;
+
+    free(temp);
 
     return 1;
 }
 
-/* 4. Verifier si la pile est vide */
+/* Vérifier si la pile est vide */
 int pile_vide(const Pile *p)
 {
-    if (p == NULL)
-        return 1;
-
-    return p->sommet == NULL;
+    return (p->sommet == NULL);
 }
 
-/* 5. Liberer toute la pile */
+/* Libérer toute la pile */
 void pile_liberer(Pile *p)
 {
-    Coup coup;
-
-    if (p == NULL)
-        return;
+    Coup c;
 
     while (!pile_vide(p))
     {
-        depiler(p, &coup);
+        depiler(p, &c);
     }
-
-    p->taille = 0;
 }
