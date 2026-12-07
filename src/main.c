@@ -1,21 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 #include "structures.h"
 #include "jeu.h"
 #include "interface.h"
 #include "sauvegarde.h"
 #define FICHIER_SAUVEGARDE "sauvegarde.txt"
-
-static int lire_choix(void) {
-    char ligne[64];
-    int choix;
-    printf("Votre choix : ");
-    if (fgets(ligne, sizeof(ligne), stdin) == NULL) return 4;  
-    if (sscanf(ligne, "%d", &choix) != 1) return 0;
-    return choix;
-}
 
 static void afficher_menu(void) {
     printf("\n=================================\n");
@@ -46,6 +36,7 @@ static void reprendre_partie(void) {
         return;
     }
     printf("Partie chargee.\n");
+    attendre_entree();
     jouer_partie(&p);
     partie_liberer(&p);
 }
@@ -55,13 +46,12 @@ int main(void) {
     int choix;
     do {
         afficher_menu();
-        choix = lire_choix();
+        choix = saisir_choix(1,4);
         switch (choix) {
             case 1: nouvelle_partie(1); break;
             case 2: nouvelle_partie(2); break;
             case 3: reprendre_partie(); break;
-            case 4: printf("Au revoir !\n"); break;
-            default: printf("Choix invalide, entrez 1, 2, 3 ou 4.\n");
+            default: choix = 4; printf("Au revoir !\n"); break;
         }
     } while (choix != 4);
 
