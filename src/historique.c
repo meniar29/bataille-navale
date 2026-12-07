@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "historique.h"
 void histo_init(historique*h){
 h->tete=Null;
 h->taille=0;
