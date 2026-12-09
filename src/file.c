@@ -37,7 +37,7 @@ int defiler(File *f, int *l, int *c) {
 
 void vider_file(File *f) {
     int l, c;
-    while (defiler(f, &l, &c)) { }
+    while (defiler(f, &l, &c)) {}
 }
 
 
