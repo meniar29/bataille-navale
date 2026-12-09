@@ -66,7 +66,6 @@ int placer_bateau(Joueur *j, int idx, int l, int c, int horiz) {
 }
 
 void placer_flotte_aleatoire(Joueur *j) {
-    /* repartir d'une grille vide, les bateaux deja poses sont retires */
     for (int i = 0; i < TAILLE; i++)
         for (int k = 0; k < TAILLE; k++)
             j->grille[i][k] = '~';
@@ -78,7 +77,8 @@ void placer_flotte_aleatoire(Joueur *j) {
     }
 
     for (int i = 0; i < NB_BATEAUX; i++) {
-        int l, c, h;
+        int l, c;
+        int h;
         do {
             l = rand() % TAILLE;
             c = rand() % TAILLE;
