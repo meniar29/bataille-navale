@@ -84,7 +84,13 @@ void afficher_grilles(const Partie *p, int joueur) {
         printf("%c ", 'A' + l);
         for (int c = 0; c < TAILLE; c++) {
             char ch = moi->tirs[l][c];                 
-            if (ch != 'X' && ch != 'O') ch = (moi->grille[l][c] == 'B') ? 'B' : '~';
+           if (ch != 'X' && ch != 'O') {
+           if (moi->grille[l][c] == 'B')
+           ch = 'B';
+           else
+          ch = '~';
+       }
+
             cellule(ch);
         }
         printf("    %c ", 'A' + l);
@@ -163,10 +169,14 @@ static void afficher_ma_grille(const Joueur *j) {
     entete_colonnes(); printf("\n");
     for (int l = 0; l < TAILLE; l++) {
         printf("%c ", 'A' + l);
-        for (int c = 0; c < TAILLE; c++)
-            cellule(j->grille[l][c] == 'B' ? 'B' : '~');
+        for (int c = 0; c < TAILLE; c++){
+            if (j->grille[l][c] == 'B')
+            cellule('B');
+            else
+             cellule('~');
+       }
         printf("\n");
-    }
+}
 }
 
 static int saisir_orientation(void) {
