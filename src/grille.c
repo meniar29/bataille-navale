@@ -24,7 +24,7 @@ void initialiser_joueur(Joueur *j) {
     j->flotte[4].taille = 2;
 
     for (int i = 0; i < NB_BATEAUX; i++) {
-        j->flotte[i].ligne = -1;        /* -1 = pas encore place */
+        j->flotte[i].ligne = -1;        
         j->flotte[i].colonne = -1;
         j->flotte[i].horizontal = 1;
         j->flotte[i].touches = 0;
@@ -55,7 +55,10 @@ int placer_bateau(Joueur *j, int idx, int l, int c, int horiz) {
 
     b->ligne = l;
     b->colonne = c;
-    b->horizontal = horiz ? 1 : 0;
+  if (horiz)
+    b->horizontal = 1;
+  else
+    b->horizontal = 0;
     b->touches = 0;
     b->coule = 0;
     for (int i = 0; i < b->taille; i++) {
