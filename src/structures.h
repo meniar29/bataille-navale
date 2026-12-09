@@ -11,18 +11,16 @@ typedef struct {
 } Bateau;
 
 typedef struct {
-    char grille[TAILLE][TAILLE];   /* ses bateaux : '~' ou 'B' */
-    char tirs[TAILLE][TAILLE];     /* tirs recus : '~', 'X', 'O' */
+    char grille[TAILLE][TAILLE];   
+    char tirs[TAILLE][TAILLE];     
     Bateau flotte[NB_BATEAUX];
     int est_ordinateur;
-} Joueur;
-
-/* Un coup joue : contient de quoi l'annuler */
+} Joueur
 typedef struct {
-    int joueur;        /* 0 ou 1 */
+    int joueur;       
     int ligne, colonne;
-    int resultat;      /* 0 manque, 1 touche, 2 coule */
-    int bateau_idx;    /* -1 si manque */
+    int resultat;      
+    int bateau_idx;    
 } Coup;
 
 typedef struct NoeudHisto { Coup coup; struct NoeudHisto *suivant; } NoeudHisto;
@@ -36,8 +34,8 @@ typedef struct { Cible *debut, *fin; } File;
 
 typedef struct {
     Joueur joueurs[2];
-    int tour;              /* 0 ou 1 */
-    int mode;              /* 1 = contre ordinateur, 2 = deux joueurs */
+    int tour;              
+    int mode;             
     Historique histo;
     Pile annulations;
     File cibles_ia;
