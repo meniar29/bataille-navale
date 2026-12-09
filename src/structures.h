@@ -15,7 +15,7 @@ typedef struct {
     char tirs[TAILLE][TAILLE];     
     Bateau flotte[NB_BATEAUX];
     int est_ordinateur;
-} Joueur
+} Joueur;
 typedef struct {
     int joueur;       
     int ligne, colonne;
