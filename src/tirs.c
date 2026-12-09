@@ -60,7 +60,6 @@ int tirer(Partie *p, int attaquant, int l, int c)
     coup.bateau_idx = idx;
 
     if (!histo_ajouter(&p->histo, coup) || !empiler(&p->annulations, coup)) {
-        /* echec memoire : on defait le tir */
         if (p->histo.taille > 0 && p->histo.tete != NULL
             && p->histo.tete->coup.ligne == l && p->histo.tete->coup.colonne == c
             && p->histo.tete->coup.joueur == attaquant) {
