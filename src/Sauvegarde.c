@@ -97,8 +97,15 @@ static int lire_joueur(FILE *f, Joueur *j) {
         for (int k = 0; k < b->taille; k++) {                   
             int l = b->ligne + (b->horizontal ? 0 : k);
             int c = b->colonne + (b->horizontal ? k : 0);
-            if (b->ligne < 0 || b->colonne < 0 || l >= TAILLE || c >= TAILLE) return 0;
-            if (j->grille[l][c] == 'B') return 0;               
+            int l, c;
+            if (b->horizontal) {
+            l = b->ligne;
+            c = b->colonne + k;
+        } else {
+         l = b->ligne + k;
+         c = b->colonne;
+         }
+             
             j->grille[l][c] = 'B';
         }
     }
