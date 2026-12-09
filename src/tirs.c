@@ -3,7 +3,7 @@
 #include "pile.h"
 #include "historique.h"
 #include "file.h"
-
+#include <stdlib.h>
 int trouver_bateau(Joueur *j, int l, int c)
 {
     if (j == NULL || l < 0 || l >= TAILLE || c < 0 || c >= TAILLE)
