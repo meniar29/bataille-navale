@@ -39,7 +39,11 @@ void partie_liberer(Partie *p) {
 }
 
 static void annuler(Partie *p) {
-    int nb = (p->mode == 1) ? 2 : 1;   
+    int nb;
+    if (p->mode == 1)
+    nb = 2;
+    else
+    nb = 1;
     if (p->annulations.taille < nb) {
         printf("Rien a annuler.\n");
         return;
@@ -101,11 +105,15 @@ void jouer_partie(Partie *p) {
         if (partie_gagnee(&p->joueurs[def])) {
             effacer_ecran();
             afficher_grilles(p, 0);
-            if (p->mode == 1)
-                printf(att == 0 ? "\nBravo, vous avez gagne !\n"
-                                : "\nL'ordinateur a gagne.\n");
+            if (p->mode == 1) {
+            if (att == 0)
+            printf("\nBravo, vous avez gagne !\n");
             else
-                printf("\nLe joueur %d a gagne !\n", att + 1);
+            printf("\nL'ordinateur a gagne.\n");
+           } 
+        else {
+           printf("\nLe joueur %d a gagne !\n", att + 1);
+           }
             attendre_entree();
             return;
         }
