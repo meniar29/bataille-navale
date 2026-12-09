@@ -103,7 +103,7 @@ static int lire_joueur(FILE *f, Joueur *j) {
          l = b->ligne + k;
          c = b->colonne;
          }
-             
+            if (l < 0 || l >= TAILLE || c < 0 || c >= TAILLE) return 0; 
             j->grille[l][c] = 'B';
         }
     }
