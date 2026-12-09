@@ -1,4 +1,4 @@
-#include "structure.h"
+#include "structures.h"
 void histo_init(historique*h)
 int histo_ajouter(Historique *h,Coup c)
 int histo_retirer_dernier(Historique *h,Coup *c)
