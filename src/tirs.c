@@ -114,5 +114,4 @@ int annuler_dernier_coup(Partie *p)
     vider_file(&p->cibles_ia);
     return 1;
 }
-    return 1;
-}
+
