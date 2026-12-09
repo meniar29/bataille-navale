@@ -87,6 +87,54 @@ gcc -Wall -Wextra -std=c99 src/*.c -o bataille
 Sous Windows (MSYS2 / Git Bash), l'exécutable est `bataille.exe`.
 Nettoyage : `make clean`.
 
+### Tester sans Git (téléchargement du ZIP)
+
+Il n'est pas nécessaire d'utiliser Git pour tester le projet.
+
+1. Sur la page GitHub du dépôt, cliquer sur le bouton vert **Code**, puis sur **Download ZIP**.
+2. Décompresser le fichier (clic droit puis « Extraire tout » sous Windows). Le dossier obtenu s'appelle `bataille-navale-main` (ou `bataille-navale-master`).
+3. Ouvrir un terminal dans ce dossier et vérifier qu'il contient `Makefile` et `src` :
+
+```bash
+cd chemin/vers/bataille-navale-main
+ls
+```
+
+4. Compiler et lancer le jeu :
+
+```bash
+make
+./bataille
+```
+
+Sans `make`, une seule commande suffit :
+
+```bash
+gcc -Wall -Wextra -std=c99 src/*.c -o bataille
+./bataille
+```
+
+### Sous Windows
+
+Il faut un compilateur C. La solution la plus simple est d'installer [MSYS2](https://www.msys2.org), puis, dans le terminal « MSYS2 MinGW64 » :
+
+```bash
+pacman -S mingw-w64-x86_64-gcc make
+cd /c/Users/NOM/Downloads/bataille-navale-main
+make
+./bataille.exe
+```
+
+Sans `make` : `gcc -Wall -Wextra -std=c99 src/*.c -o bataille.exe`
+
+### Sans rien installer
+
+Sur la page GitHub du dépôt : **Code**, onglet **Codespaces**, **Create codespace**. Un terminal s'ouvre dans le navigateur avec `gcc` et `make` déjà installés, puis :
+
+```bash
+make
+./bataille
+```
 ## Comment jouer
 
 Menu principal :
